@@ -7,8 +7,8 @@ ShowReadingTime: false
 
 ### What is this site?
 
-A build log. Each post covers one thing I have made: what it is for, how it
-works, and how to use it.
+A build log. Each post covers one Python package I have made: what it is for,
+how it works, and how to use it.
 
 ### Where is the code?
 
