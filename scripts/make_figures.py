@@ -80,6 +80,20 @@ def tiles(name, title, items):
     _save(name, _wrap(W, top + th + 24, title, "".join(parts)))
 
 
+def grid(name, title, labels, per_row=3):
+    """A grid of labelled tiles."""
+    pad, gap, top, th = 24, 14, 54, 46
+    tw = (W - 2 * pad - (per_row - 1) * gap) / per_row
+    parts = []
+    for i, label in enumerate(labels):
+        x = pad + (i % per_row) * (tw + gap)
+        y = top + (i // per_row) * (th + gap)
+        parts.append(f'<rect x="{x:.1f}" y="{y}" width="{tw:.1f}" height="{th}" rx="8" fill="{BLUE_SOFT}" stroke="{BLUE_LINE}"/>')
+        parts.append(f'<text x="{x + tw / 2:.1f}" y="{y + th / 2 + 5:.1f}" text-anchor="middle" font-size="13" font-weight="600" fill="{INK}">{escape(label)}</text>')
+    rows = -(-len(labels) // per_row)
+    _save(name, _wrap(W, top + rows * th + (rows - 1) * gap + 24, title, "".join(parts)))
+
+
 def bars(name, title, cats, series, fmt="{:,.0f}", note=""):
     """Horizontal bars. series: list of (name, color, [values])."""
     left, right, top = 170, 90, 58 if len(series) < 2 else 84
@@ -198,13 +212,52 @@ def main():
          ["185.220.101.47", "10.1.26.12", "10.3.9.233"],
          [("expected", ORANGE, [0, 6, 14]), ("observed", BLUE, [2500, 903, 158])],
          note="From spikes(\"timestamp\") on the notebook's weekend dataset. Expected is each row's own baseline.")
-    # 99 days of math
-    tiles("math-numbers.svg", "99 Days of Math in numbers", [
-        ("560", "hand-checked problems"), ("148", "animated videos"),
-        ("18", "math stories"), ("9", "arcade games")])
+    # math10x
+    tiles("math-numbers.svg", "Math10x in numbers", [
+        ("9", "courses"), ("1,680", "practice problems"),
+        ("3", "hint levels per problem"), ("5", "SAT mock tests")])
+    bars("math-coverage.svg", "Practice problems per course",
+         ["5th Grade", "6th Grade", "Algebra 1", "Geometry", "Trigonometry", "Precalculus",
+          "AP Statistics", "AP Calculus AB", "SAT Math"],
+         [("problems", BLUE, [160, 500, 140, 140, 140, 140, 140, 140, 180])],
+         note="6th Grade is five strands of 100. Geometry also opens with the 100 6th-grade geometry problems.")
+    flow("math-hints.svg", "The help ladder on a problem", [
+        ("Nudge", "points at the idea"), ("Guide", "sets up the step"),
+        ("Reveal", "shows the answer"), ("Explanation", "step by step"),
+        ("Another way", "a second method")], accent={0})
+    # tspbets and seasonal trading
+    tiles("tsp-numbers.svg", "TSPBets at a glance", [
+        ("5", "TSP funds tracked"), ("10", "strategies vote daily"),
+        ("2", "transfers per month"), ("12:00", "noon Eastern cutoff")])
+    flow("tsp-steps.svg", "How the daily call is made", [
+        ("1. Real prices", "tsp.gov and FRED"), ("2. Search calendars", "yearly schedules"),
+        ("3. TSP rules", "two moves a month"), ("4. Penalise luck", "drop the best month"),
+        ("5. Take the vote", "top ten strategies"), ("6. Countdown", "to the noon cutoff")], per_row=3, accent={4})
+    flow("tsp-cutoff.svg", "What the noon cutoff means", [
+        ("Request", "before 12:00 noon ET"), ("Executes", "at that day's close"),
+        ("Settled", "in the new fund next morning")], per_row=3, accent={0})
+    flow("seasonal-pipeline.svg", "From a calendar to a ranking", [
+        ("Fixed schedule", "twelve months"), ("Simulate", "under TSP rules"),
+        ("Compare", "with all C and all G"), ("Luck check", "minus the best month"),
+        ("Rank", "by holding period")], accent={1})
+    flow("seasonal-edge.svg", "Where an edge could come from", [
+        ("Sitting out", "the worst stretches"), ("Seasonality", "that is stubborn"),
+        ("Being mechanical", "no in-the-moment calls")], per_row=3)
     flow("math-arcade-loop.svg", "The arcade rule", [
         ("Do math", "earn XP and stars"), ("Arcade opens", "3 minutes a day"),
         ("Games pause", "time is up"), ("15 min of math", "opens them again")], per_row=4, accent={3})
+    # safe-web
+    flow("safe-web-flow.svg", "How a scan is requested and served", [
+        ("Sign in", "Clerk"), ("CAPTCHA", "Turnstile, every scan"),
+        ("Allowlist", "approved domains"), ("Scan", "GitHub Actions"),
+        ("Private result", "served from R2")], accent={3})
+    flow("safe-web-gates.svg", "Three gates. All must pass", [
+        ("Who", "Clerk sign-in"), ("A person, now", "fresh CAPTCHA"),
+        ("Which domains", "allowlist")], per_row=3)
+    grid("safe-web-tiles.svg", "Nine categories behind the barometer", [
+        "Transport & TLS", "DNS & Domain", "Headers & Cookies",
+        "Software Inventory", "Known CVEs", "Call-outs",
+        "Ads & Trackers", "Runtime & Processes", "Exposure & Exploits"])
     # road to singularity
     flow("singularity-worlds.svg", "Five worlds, unlocked round by round", [
         ("The Capital", "stance, reciprocity"), ("The Home Front", "jobs, robots, fairness"),

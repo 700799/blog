@@ -7,7 +7,7 @@ ShowReadingTime: false
 
 ### What is this site?
 
-A build log. Each post covers one package or game I have made: what it is for,
+A build log. Each post covers one package or site I have made: what it is for,
 how it works, and how to use it.
 
 ### Where is the code?
