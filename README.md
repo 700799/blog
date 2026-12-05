@@ -1,6 +1,6 @@
 # blog
 
-Wasa's Build Log: notes on the Python packages I build.
+Wasa's Build Log: notes on the Python packages and learning games I build.
 
 Built with [Hugo](https://gohugo.io/) and the
 [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme. A GitHub

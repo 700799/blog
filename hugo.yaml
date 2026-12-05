@@ -22,7 +22,7 @@ outputs:
 params:
   env: production
   title: Wasa's Build Log
-  description: Notes on the Python packages I build, with examples.
+  description: Notes on the Python packages and learning games I build.
   author: Wasa
   defaultTheme: auto
   ShowReadingTime: true
@@ -39,9 +39,9 @@ params:
   homeInfoParams:
     Title: "Welcome to Wasa's Build Log \U0001F44B"
     Content: >
-      I build Python packages for security, AI agents and model training.
-      This is where I write up what each one does and how to use it, with
-      plenty of examples.
+      I build Python packages for security, AI agents and model training,
+      plus a few learning games. This is where I write up what each one does
+      and how to use it, with plenty of examples.
 
   socialIcons:
     - name: github
