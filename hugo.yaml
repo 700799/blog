@@ -1,0 +1,89 @@
+baseURL: https://700799.github.io/blog/
+languageCode: en-us
+title: Wasa's Build Log
+theme: PaperMod
+
+enableRobotsTXT: true
+enableEmoji: true
+
+pagination:
+  pagerSize: 10
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON # needed for search
+
+params:
+  env: production
+  title: Wasa's Build Log
+  description: Notes on the sites, games and Python packages I build.
+  author: Wasa
+  defaultTheme: auto
+  ShowReadingTime: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: false
+  ShowCodeCopyButtons: true
+  ShowToc: true
+  TocOpen: false
+  ShowRssButtonInSectionTermList: true
+  hideFooter: false
+  mainSections:
+    - posts
+
+  homeInfoParams:
+    Title: "Welcome to Wasa's Build Log \U0001F44B"
+    Content: >
+      I build small web products and Python packages: learning games, guides,
+      dashboards and security tools. This is where I write up what each one
+      does and how to use it.
+
+  socialIcons:
+    - name: github
+      url: https://github.com/700799
+    - name: rss
+      url: index.xml
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+menu:
+  main:
+    - identifier: posts
+      name: Posts
+      url: posts/
+      weight: 10
+    - identifier: archive
+      name: Archive
+      url: archives/
+      weight: 20
+    - identifier: search
+      name: Search
+      url: search/
+      weight: 30
+    - identifier: tags
+      name: Tags
+      url: tags/
+      weight: 40
+    - identifier: faq
+      name: FAQ
+      url: faq/
+      weight: 50
+
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    renderer:
+      unsafe: false
