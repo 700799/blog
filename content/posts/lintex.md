@@ -15,6 +15,19 @@ those, and every finding comes with an explanation an agent can act on.
 - Code: [github.com/700799/lintex](https://github.com/700799/lintex)
 - Notebook: [01-lintex.ipynb](https://github.com/700799/notebooks/blob/main/01-lintex.ipynb)
 
+![Diagram: an agent edits a file, lintex checks it from a hook, the finding carries a why and a fix, the agent applies the fix, and the check comes back clean](../../img/lintex-loop.svg)
+
+## At a glance
+
+| | |
+|---|---|
+| **Install** | `pip install lintex` |
+| **Command** | `lintex check` |
+| **Reads** | Python source files |
+| **Reports** | Findings with a `why` and a `fix` |
+| **Output formats** | pretty, concise, full, JSON, GitHub annotations |
+| **Exit codes** | `0` clean · `1` violations · `2` usage error |
+
 ## Install
 
 ```bash
@@ -115,6 +128,8 @@ Anything that needs a new import or a judgement call, such as
 `datetime.utcnow()`, stays a text-only `fix` for you or the agent.
 
 ## The rules
+
+![Four rule families: LX1xx hallucination guard, LX2xx banned patterns, LX3xx agent bloat, LX4xx agent artifacts](../../img/lintex-rules.svg)
 
 | Code | Name | What it catches |
 |---|---|---|

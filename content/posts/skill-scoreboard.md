@@ -17,6 +17,19 @@ the skill injected. The difference is the skill's value.
 - Code: [github.com/700799/skill-scoreboard](https://github.com/700799/skill-scoreboard)
 - Notebook: [04-skill-scoreboard.ipynb](https://github.com/700799/notebooks/blob/main/04-skill-scoreboard.ipynb)
 
+![Diagram: a task runs once with skills disabled and once with the skill injected; the difference is the skill's value and leads to a verdict](../../img/skill-ab.svg)
+
+## At a glance
+
+| | |
+|---|---|
+| **Install** | `pip install skill-scoreboard` |
+| **Python** | 3.11 or newer |
+| **One skill, deeply** | `skill-scoreboard ab task.yaml` |
+| **A whole library** | `skill-scoreboard audit ./skills`, then `rank` |
+| **Runs offline** | Yes, with `--no-llm` and `--runner replay` |
+| **Verdicts** | KEEP · FIX · MERGE · RETIRE |
+
 ## Install
 
 ```bash
@@ -35,6 +48,8 @@ Everything else runs offline with `--no-llm` and `--runner replay`.
 | duplicate tool calls | 3.0 | 0.0 | -3.0 |
 | file re-reads | 2.0 | 0.0 | -2.0 |
 | skill activation | 0% | 100% | +100pp |
+
+![Bar chart: mean total tokens per run were 65,400 without the skill and 33,575 with it](../../img/skill-tokens.svg)
 
 This is real output from the shipped examples. The skill took the task from
 failing to passing and halved the tokens.

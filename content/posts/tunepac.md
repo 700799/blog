@@ -14,6 +14,19 @@ not cost you a nine-hour run.
 - Code: [github.com/700799/tunepac](https://github.com/700799/tunepac)
 - Notebook: [05-tunepac.ipynb](https://github.com/700799/notebooks/blob/main/05-tunepac.ipynb)
 
+![Diagram: one YAML file goes through tunepac validate, tunepac train and tunepac export to become a standalone model](../../img/tunepac-flow.svg)
+
+## At a glance
+
+| | |
+|---|---|
+| **Install** | `pip install tunepac` · `pip install "tunepac[train]"` to train |
+| **You write** | One YAML file |
+| **Commands** | `validate` · `train` · `export` |
+| **Methods** | LoRA, QLoRA, full fine-tune |
+| **Dataset formats** | alpaca, sharegpt, openai, completion |
+| **Output** | An adapter, or a merged standalone model |
+
 ## Install
 
 ```bash

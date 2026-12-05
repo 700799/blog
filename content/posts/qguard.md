@@ -15,6 +15,19 @@ certificates and software signatures.
 
 - Code and full guide: [github.com/700799/qguard](https://github.com/700799/qguard)
 
+![Diagram: targets go into qguard scan, which gives a score and ranked findings, then a report, then migration with the qguard.wrap module](../../img/qguard-flow.svg)
+
+## At a glance
+
+| | |
+|---|---|
+| **Install** | `pip install qguard` |
+| **Python** | 3.9 or newer |
+| **Scans** | Source code, dependencies, websites, servers, SSH, VPNs, keys, certificates, signatures |
+| **Reports** | text, Markdown, HTML, JSON, SARIF, CycloneDX CBOM |
+| **Wrappers** | ML-KEM, ML-DSA, hybrids, and liboqs algorithms with `qguard[oqs]` |
+| **Exit codes** | `0` clean · `1` threshold reached · `2` bad arguments |
+
 ## Install
 
 Needs Python 3.9 or newer.
@@ -151,6 +164,8 @@ blob = seal(keys.public, b"card=4242", aad=b"order-17")
 plain = open_sealed(keys.secret, blob, aad=b"order-17")
 ```
 
+![Diagram: X25519 and ML-KEM-768 together produce a shared secret, which ChaCha20-Poly1305 uses to encrypt the data](../../img/qguard-hybrid.svg)
+
 `seal` is hybrid: X25519 plus ML-KEM-768, then ChaCha20-Poly1305. It stays
 secure if either half holds.
 
@@ -182,6 +197,15 @@ ok = signer.verify(keys.public, b"release-1.0.tar.gz sha256=...", sig)   # True 
 ```
 
 A hybrid signature verifies only if both halves verify.
+
+### Which wrapper replaces what
+
+| You use today | Replace it with | What it combines |
+|---|---|---|
+| RSA-OAEP, ECIES, sealed boxes | `seal` / `open_sealed` | X25519 + ML-KEM-768, then ChaCha20-Poly1305 |
+| ECDH, X25519 key agreement | `HybridKEM` | X25519 + ML-KEM-768 |
+| RSA, ECDSA, Ed25519 signatures | `HybridSignature` | Ed25519 + ML-DSA-65 |
+| One algorithm on its own | `KEM(...)`, `Signature(...)` | ML-KEM-768/1024, ML-DSA-44/65/87 |
 
 ## Example 10: use one algorithm directly
 

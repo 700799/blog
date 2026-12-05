@@ -17,6 +17,19 @@ pattern.
 The examples use the notebook's dataset: 49,167 rows of made-up auth,
 firewall and proxy events from one weekend, with a few attacks planted in it.
 
+![Diagram: a DataFrame goes into bp.fit, which picks the layout; then slice and toggle, spikes and novel, and explain](../../img/bts-pivot-flow.svg)
+
+## At a glance
+
+| | |
+|---|---|
+| **Install** | `pip install bts-pivot` |
+| **Import** | `import bts_pivot as bp` |
+| **Input** | A pandas DataFrame, a file path, or a DuckDB table |
+| **First call** | `bp.fit(df)` |
+| **Finds** | Spikes, drops, new entities, surprising cells, event chains |
+| **Also ships** | A CLI, a Jupyter explorer and an MCP server |
+
 ## Install
 
 ```bash
@@ -122,6 +135,8 @@ ips.spikes("timestamp").head(4)
 2         (other)  2026-11-02 06:00   drop     788.0    4564.0   -55.89
 3      10.3.9.233  2026-11-01 18:00  spike     158.0      14.0    38.49
 ```
+
+![Bar chart: 185.220.101.47 had 2,500 rows against 0 expected, 10.1.26.12 had 903 against 6, and 10.3.9.233 had 158 against 14](../../img/bts-pivot-spikes.svg)
 
 Each row's time series is compared with a robust baseline of its own other
 buckets. Both planted bursts come out on top. The `drop` in the last bucket is

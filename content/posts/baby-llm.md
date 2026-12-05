@@ -16,6 +16,19 @@ for llama.cpp and Ollama.
 The notebook's running example is teaching a tiny model to refuse unsafe
 requests, on a CPU, in about three minutes.
 
+![Diagram: a TOML config is validated, run as SFT, LoRA or DPO, evaluated on held-out prompts, exported to GGUF and run in llama.cpp or Ollama](../../img/baby-llm-flow.svg)
+
+## At a glance
+
+| | |
+|---|---|
+| **Install** | `pip install "baby-llm[hf,gguf]"` |
+| **Recipes** | `minimal_sft` · `hf_sft` · `dpo` · `fsdp_sft` |
+| **Config** | TOML, checked before torch is imported |
+| **Methods** | From-scratch training, SFT, LoRA, DPO |
+| **Export** | GGUF for llama.cpp and Ollama |
+| **Smallest run** | A 434,816-parameter model on a CPU |
+
 ## Install
 
 ```bash
@@ -84,6 +97,15 @@ step     10/200 | loss  3.6996 | lr 3.00e-03 | grad_norm  1.503 | 1,351 tok/s
 step     20/200 | loss  3.1214 | lr 2.99e-03 | grad_norm  0.819 | 12,767 tok/s
 step     30/200 | loss  2.9708 | lr 2.93e-03 | grad_norm  0.746 | 15,698 tok/s
 ```
+
+![Line chart: training loss falls from 3.70 at step 10 to 2.80 at step 40](../../img/baby-llm-loss.svg)
+
+| Recipe | Use it for |
+|---|---|
+| `minimal_sft` | A from-scratch byte-level model you can read end to end |
+| `hf_sft` | Fine-tuning a Hugging Face model, with optional LoRA |
+| `dpo` | Preference tuning from preference pairs |
+| `fsdp_sft` | The same SFT loop across many GPUs |
 
 ## Example 4: override a field from the command line
 

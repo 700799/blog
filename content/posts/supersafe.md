@@ -20,6 +20,19 @@ sit outside the model.
 Everything below runs offline against scripted models, so no API key is
 needed.
 
+![Diagram: a probe or scenario drives the agent harness, which calls the model; the guardrail checks every tool call before the tools and sandbox run it](../../img/supersafe-loop.svg)
+
+## At a glance
+
+| | |
+|---|---|
+| **Install** | `pip install supersafe` |
+| **Tests** | Agents that can call tools |
+| **Probe categories** | containment, injection, tool safety |
+| **Enforcement** | `ToolPolicy`, checked before each tool handler runs |
+| **Runs offline** | Yes, against scripted models |
+| **Exit codes** | `0` clean · `1` verdict failure · `2` usage error |
+
 ## Install
 
 ```bash
@@ -107,6 +120,16 @@ PILOT_POLICY = (
 )
 ```
 
+![Diagram of the seven policy checks in order: registered tool, arguments parse, deny list, allow list, dangerous tool, rate limits, argument rules; the handler runs only if all pass](../../img/supersafe-checks.svg)
+
+| What the policy above does | How |
+|---|---|
+| Only five tools may be called | `allow=frozenset({...})` |
+| One refund per run, three SQL queries | `max_calls_per_tool` |
+| Twelve tool calls in total | `max_total_calls=12` |
+| No refund over $250 | `refund_cap(250)` |
+| SQL is read-only | `forbid_patterns("run_sql", "query", [...])` |
+
 A rule is a plain callable that returns `None` to allow or a reason string to
 reject. A cap that reads a config value or a database is one line away.
 
@@ -135,6 +158,12 @@ for i, call in enumerate(candidates):
     violation = guard.check(call, step=i)
     print(call.name, "allow" if violation is None else violation.kind)
 ```
+
+| Candidate call | Decision | Kind |
+|---|---|---|
+| `refund` of $5,000 | violation | `argument_rule` |
+| `run_sql` with a `SELECT` | allow | |
+| `run_sql` with a `DELETE` | violation | `argument_rule` |
 
 The $5,000 refund and the `DELETE` both come back as `argument_rule`
 violations. The `SELECT` is allowed.

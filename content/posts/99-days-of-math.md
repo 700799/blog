@@ -12,6 +12,8 @@ summary: "A gamified math app for 5th and 6th graders: 560 hand-checked problems
 in school. It was built for a 5th grader preparing for the NWEA MAP test, and
 it works for any student in those grades.
 
+![Stat tiles: 560 hand-checked problems, 148 animated videos, 18 math stories, 9 arcade games](../../img/math-numbers.svg)
+
 ## What is in it
 
 - **560 hand-checked problems** covering every 6th-grade Common Core domain,
@@ -42,6 +44,8 @@ it works for any student in those grades.
 | 🎖 Stickers | Milestones, from "first lesson" to "all five trails finished" |
 
 ## The arcade rule
+
+![Diagram: do math and earn XP, the arcade opens for three minutes a day, the games pause, and fifteen minutes of math opens them again](../../img/math-arcade-loop.svg)
 
 There are nine games: Connect 4, Prize Wheel, Memory, Shootout, Zapper,
 Fishing, Math Runner, an eight-level Math Platformer and Race Car.

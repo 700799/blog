@@ -21,6 +21,8 @@ The map is the main screen. A console panel above it carries the briefing,
 the crises, your choices and the results, two or three buttons at a time.
 Each round can unlock a new world, a small map of three or four buildings.
 
+![Diagram of the five worlds: The Capital, The Home Front, The Shadows, The Supply Lines and The Model Vault](../../img/singularity-worlds.svg)
+
 | World | Buildings | What it is about |
 |---|---|---|
 | The Capital | Command Center, Grid Defense, Frontier Labs | Stance and reciprocity |
@@ -31,6 +33,15 @@ Each round can unlock a new world, a small map of three or four buildings.
 
 Beginner mode shows four meters, medium shows five and advanced shows eight.
 The Directorate strikes harder as its threat level climbs.
+
+![Bar chart: beginner shows 4 meters, medium 5, advanced 8](../../img/singularity-meters.svg)
+
+| Setting | Options |
+|---|---|
+| Game length | 4, 6 or 8 rounds |
+| Difficulty | Beginner, medium, advanced |
+| Rival | The Directorate, a fictional state |
+| Other players | Labs, the open-source commons, criminal syndicates, lawmakers |
 
 Byte, the advisor dog, will weigh the pros and cons when you ask. Byte never
 picks for you.
